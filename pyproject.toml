@@ -1,0 +1,14 @@
+[project]
+name = "pyodide-gil-repro"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx",
+    "fastapi",
+    "pydantic",
+]
+
+[dependency-groups]
+dev = [
+    "pywrangler",
+]

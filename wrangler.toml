@@ -1,0 +1,25 @@
+# Minimal wrangler config for reproducing Pyodide GIL/lifecycle bugs on
+# Python Workers. See README.md and cloudflare/workerd#6624.
+
+name = "pyodide-gil-repro"
+main = "src/worker.py"
+compatibility_date = "2026-03-17"
+compatibility_flags = ["python_workers"]
+
+# Cron disabled by default — the heavy workload makes hundreds of real
+# upstream calls per tick. Re-enable temporarily for NoGilError testing
+# if needed; otherwise trigger manually via curl /__test_cron.
+[triggers]
+crons = []
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+# Optional KV binding — mirrors a production pattern where the cron writes
+# to a cache between iterations. Create via:
+#   wrangler kv namespace create REPRO_CACHE
+# Then paste the returned id below and uncomment.
+# [[kv_namespaces]]
+# binding = "REPRO_CACHE"
+# id = "<paste-id-here>"
